@@ -1,0 +1,25 @@
+# --- Web framework ---
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+
+# --- Orbital mechanics / propagation ---
+skyfield>=1.49
+sgp4>=2.23
+
+# --- Numerical / data handling ---
+numpy>=1.26
+pandas>=2.2
+
+# --- HTTP clients (CelesTrak data fetching) ---
+requests>=2.32
+httpx>=0.27
+
+# --- Data validation ---
+pydantic>=2.7
+
+# --- Configuration ---
+python-dotenv>=1.0
+
+# --- Testing ---
+pytest>=8.2
+pytest-asyncio>=0.23

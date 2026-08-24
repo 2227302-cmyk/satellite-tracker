@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Cached orbital data (re-downloaded from CelesTrak, not committed) ---
+data/cache/
+data/*.tle
+data/*.json
+!data/README.md
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+
+# --- Frontend (no build step currently, but keep this ready) ---
+node_modules/
+dist/
+
+# --- Docker ---
+*.pid
