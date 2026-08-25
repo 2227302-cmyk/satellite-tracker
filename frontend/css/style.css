@@ -1,0 +1,231 @@
+:root {
+  --bg: #0b0f14;
+  --panel-bg: #11161d;
+  --panel-border: #223042;
+  --text: #d7e1ea;
+  --text-dim: #8a9bb0;
+  --accent: #4fc3f7;
+  --error: #ff6b6b;
+  --font: "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+#control-panel {
+  width: 320px;
+  min-width: 320px;
+  background: var(--panel-bg);
+  border-right: 1px solid var(--panel-border);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-border) transparent;
+}
+
+#control-panel::-webkit-scrollbar { width: 8px; }
+#control-panel::-webkit-scrollbar-track { background: transparent; }
+#control-panel::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: 4px;
+}
+
+/* Narrow viewports (phones, small tablets in portrait): stack the panel
+   above the globe instead of side-by-side, and cap its height so the
+   globe is still visible without scrolling the whole page. */
+@media (max-width: 760px) {
+  #app { flex-direction: column; }
+  #control-panel {
+    width: 100%;
+    min-width: 0;
+    max-height: 55vh;
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  #globe-container { min-height: 45vh; }
+}
+
+#control-panel h1 {
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 4px 0;
+}
+
+#control-panel h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin: 0 0 8px 0;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+select,
+input[type="search"] {
+  background: #0e141b;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input[type="search"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+input[type="search"]:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 6px;
+  column-gap: 10px;
+  font-size: 13px;
+}
+
+.info-grid dt {
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.info-grid dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-grid sup {
+  color: var(--accent);
+  cursor: help;
+}
+
+.animation-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.animation-controls button {
+  flex: 1;
+  background: #0e141b;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 8px 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.animation-controls button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.animation-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.animation-controls button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #0d1e28;
+}
+
+.sim-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  padding: 6px 8px;
+  background: #0e141b;
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+}
+
+.legend {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.legend .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.swatch.orbit { background: #00e5ff; }
+.swatch.ground-track { background: #ffa500; }
+
+#status-bar {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--panel-border);
+  padding-top: 8px;
+}
+
+#status-bar.status-error {
+  color: var(--error);
+}
+
+#globe-container {
+  flex: 1;
+  position: relative;
+}
+
+#cesiumContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.disclaimer {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}

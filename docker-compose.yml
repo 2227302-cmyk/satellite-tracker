@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # "*" (default) is fine for this single-origin deployment — the
+      # frontend is served by this same container, so no cross-origin
+      # request is ever made. Override only if you split the frontend
+      # into a separate service pointed at a different origin.
+      - CORS_ALLOWED_ORIGINS=*
+    # Named volume so the fetched-TLE cache (see data/cache/, Phase 2)
+    # survives a container restart instead of re-fetching from CelesTrak
+    # every time — purely a performance nicety, not required for
+    # correctness (the app fetches fresh data on a cold cache regardless).
+    volumes:
+      - tle-cache:/app/data/cache
+
+volumes:
+  tle-cache:
